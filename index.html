@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qs1rNHwM4yuiDRDP6+7HjkcfheVgro0aGfvHpsmDceY=' 'sha256-wNdfrRKx3melni0GENDJAUBaO90NxkPvGpIVijHAN1A=' 'sha256-YflQNxNv13sgLQMzW/W02AbhiTtZRPpgpgOkZHRigqw=' 'sha256-BDbMiKefOyf8WStCpYu+8XdQ/yVnwgF6W+2maP/QX+M='; style-src 'sha256-XWD9yfvBEbTHlA+NX70VceATtrPDBBoSXEWh7Fbs88w='; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ensayo: piezas por aprobar</title>
+
+<style>
+:root{--fondo:#f4ece0;--tinta:#2b1705;--cafe:#3b1c02;--crema:#fff6e6;--miel:#f5b45c;--suave:#75604a;--naranja:#9a4b00;--verde:#1f6b45;color-scheme:light}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{background:var(--fondo);color:var(--tinta);font:400 17px/1.45 Inter,system-ui,sans-serif;padding:24px 16px 48px;overflow-wrap:anywhere}
+main{max-width:520px;margin:auto}h1,h2,h3,.titulo{font-family:"Playfair Display",Georgia,serif;font-weight:800;line-height:1.15;text-wrap:balance}h1{font-size:32px}h2{font-size:22px;margin:32px 0 12px}h3{font-size:25px}
+#estado{color:var(--suave);margin:6px 0 14px}#filtro{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#filtro button{width:auto;min-height:44px;padding:8px 16px;border-radius:22px}#filtro .activo{background:var(--cafe);color:var(--crema)}
+article{background:#fff;border-radius:20px;padding:16px;margin-bottom:20px}.cliente{color:var(--suave);font-size:15px;margin:2px 0 12px}
+.pieza{border-radius:16px;overflow:hidden;background:var(--cafe);color:var(--crema)}.pieza .foto{border-radius:0}.foto{border-radius:14px;overflow:hidden;background:#eadfcd}.foto.cargando{min-height:200px}.foto img{display:block;width:100%;height:auto}.foto .mal,.foto button{margin:12px;width:calc(100% - 24px);color:var(--tinta)}
+.textos{padding:18px}.titulo{font-size:26px}.subtitulo{color:var(--miel);font-size:18px;margin-top:8px}.llamado{font-weight:700;margin-top:12px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}dl div{background:var(--fondo);border-radius:12px;padding:12px}dt{font-size:14px;font-weight:700;color:var(--naranja)}dd{font-size:16px;line-height:1.35}
+.costo{font-weight:700;margin-top:12px}.cambios{background:#fdebcf;border-radius:12px;padding:12px;margin-bottom:12px}.como-va,.dicho{font-weight:700;margin-top:12px}.dicho{color:var(--verde)}.mal{color:#8c1d18;font-weight:700}.pedido,.publicar{white-space:pre-line;font-size:16px;margin-bottom:12px}
+summary{padding:14px 0;color:var(--naranja);font-weight:700;cursor:pointer}details .foto{margin-bottom:12px}
+.acciones,.paso{display:grid;gap:10px;margin-top:14px}.paso{margin:0}label{font-weight:700}
+button,.enlace{font:700 17px/1.2 Inter,system-ui,sans-serif;min-height:52px;width:100%;border-radius:12px;border:2px solid var(--cafe);padding:12px 16px;cursor:pointer;background:#fff;color:var(--cafe);display:block;text-align:center;text-decoration:none}.si{background:var(--verde);border-color:var(--verde);color:#fff}.oscuro{background:var(--cafe);color:var(--crema)}button:disabled{opacity:.5;cursor:default}
+input,textarea{font:400 17px/1.4 Inter,system-ui,sans-serif;width:100%;padding:12px;border:2px solid #d9c7ac;border-radius:12px;color:var(--tinta);background:#fff}:is(button,input,textarea,summary,.enlace):focus-visible{outline:3px solid var(--miel);outline-offset:2px}
+.aviso:empty{display:none}.aviso{font-weight:700}#llave{background:#fff;border-radius:20px;padding:4px 16px 16px;margin-top:16px}#llave ol,#llave p{margin-bottom:12px}#frase{margin-top:36px;border-top:2px solid #d9c7ac}#frase p,#frase ol{margin-bottom:12px}#mi-frase{font:800 24px/1.3 "Playfair Display",Georgia,serif;background:#fff;border-radius:12px;padding:16px;text-align:center}
+</style></head><body><main>
+<h1>Ensayo: piezas por aprobar</h1><p id="estado" role="status">Abriendo…</p><button id="actualizar" type="button" disabled>Actualizar</button><div id="filtro" hidden></div>
+<details id="llave" hidden><summary>Mi llave de GitHub</summary>
+<div id="nueva-llave"><p>Es lo que deja que esta pantalla vea tus piezas. Se pone una vez y queda solo en este celular.</p>
+<ol><li>Toca <b>Crear mi llave</b>. Se abre GitHub con casi todo lleno.</li><li>En <b>Repository access</b> elige <b>Only select repositories</b> y marca <b>motor-express</b>.</li><li>Abajo del todo toca <b>Generate token</b> y cópiala.</li><li>Vuelve aquí y pégala. No la mandes por ningún chat.</li></ol><p>Hazlo en tu navegador de siempre, no en la ventana que abre un chat: así no te la vuelve a pedir. Después puedes agregar esta página a tu pantalla de inicio.</p>
+<a id="crea-llave" class="enlace" target="_blank" rel="noopener">Crear mi llave</a>
+<div class="acciones"><label for="pega-llave">Pega aquí tu llave</label><input id="pega-llave" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"><button id="guarda-llave" class="si" type="button">Guardar en este celular</button></div></div>
+<p id="por-vencer" class="mal" hidden>Tu llave está por vencer. Toca «Cambiar la llave» y crea otra.</p><p id="dice-llave" class="aviso" role="status"></p>
+<div id="con-llave" class="acciones" hidden><p>La llave está guardada en este celular. Si lo pierdes, anúlala en GitHub desde otro.</p><button id="otra-llave" type="button">Cambiar la llave</button><button id="borra-llave" type="button">Borrarla de este celular</button><a class="enlace" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens">Ver o anular mis llaves</a></div></details>
+<div id="piezas"></div>
+<details id="frase"><summary>Mi frase secreta</summary><p>Son cuatro palabras al azar. La escribes cada vez que apruebas un gasto. Esta página no la guarda, y nadie te la debe pedir en un chat.</p><button id="inventar" type="button">Inventar mi frase</button>
+<div id="guardar-frase" hidden><p id="mi-frase"></p><ol><li>Guárdala donde guardas tus claves.</li><li>Ábrelo en GitHub con el botón de abajo y toca <b>New repository secret</b>. Si ya existe, edítalo.</li><li>En <b>Name</b> escribe <b>FRASE_APROBACION</b>. En <b>Secret</b>, las cuatro palabras. Guarda.</li></ol><a id="a-github" class="enlace" target="_blank" rel="noopener">Abrir GitHub</a></div></details>
+</main><script id="datos" type="application/json">{"dueno": "produccionesariashj-bit", "repositorio": "motor-express", "rama": "ensayo", "horas": 72, "palabras": ["abaco", "abdomen", "abeja", "abierto", "abogado", "abono", "aborto", "abrazo", "abrir", "abuelo", "abuso", "acabar", "academia", "acceso", "accion", "aceite", "acelga", "acento", "aceptar", "acido", "aclarar", "acne", "acoger", "acoso", "activo", "acto", "actriz", "actuar", "acudir", "acuerdo", "acusar", "adicto", "admitir", "adoptar", "adorno", "aduana", "adulto", "aereo", "afectar", "aficion", "afinar", "afirmar", "agil", "agitar", "agonia", "agosto", "agotar", "agregar", "agrio", "agua", "agudo", "aguila", "aguja", "ahogo", "ahorro", "aire", "aislar", "ajedrez", "ajeno", "ajuste", "alacran", "alambre", "alarma", "alba", "album", "alcalde", "aldea", "alegre", "alejar", "alerta", "aleta", "alfiler", "alga", "algodon", "aliado", "aliento", "alivio", "alma", "almeja", "almibar", "altar", "alteza", "altivo", "alto", "altura", "alumno", "alzar", "amable", "amante", "amapola", "amargo", "amasar", "ambar", "ambito", "ameno", "amigo", "amistad", "amor", "amparo", "amplio", "anadir", "ancho", "anciano", "ancla", "andar", "anden", "anejo", "anemia", "angulo", "anillo", "animo", "anis", "ano", "anotar", "antena", "antiguo", "antojo", "anual", "anular", "anuncio", "apagar", "aparato", "apetito", "apio", "aplicar", "apodo", "aporte", "apoyo", "aprender", "aprobar", "apuesta", "apuro", "arado", "arana", "arar", "arbitro", "arbol", "arbusto", "archivo", "arco", "arder", "ardilla", "arduo", "area", "arido", "aries", "armonia", "arnes", "aroma", "arpa", "arpon", "arreglo", "arroz", "arruga", "arte", "artista", "asa", "asado", "asalto", "ascenso", "asegurar", "aseo", "asesor", "asiento", "asilo", "asistir", "asno", "asombro", "aspero", "astilla", "astro", "astuto", "asumir", "asunto", "atajo", "ataque", "atar", "atento", "ateo", "atico", "atleta", "atomo", "atraer", "atroz", "atun", "audaz", "audio", "auge", "aula", "aumento", "ausente", "autor", "aval", "avance", "avaro", "ave", "avellana", "avena", "avestruz", "avion", "aviso", "ayer", "ayuda", "ayuno", "azafran", "azar", "azote", "azucar", "azufre", "azul", "baba", "babor", "bache", "bahia", "baile", "bajar", "balanza", "balcon", "balde", "bambu", "banco", "banda", "bano", "barba", "barco", "barniz", "barro", "bascula", "baston", "basura", "batalla", "bateria", "batir", "batuta", "baul", "bazar", "bebe", "bebida", "bello", "besar", "beso", "bestia", "bicho", "bien", "bingo", "blanco", "bloque", "blusa", "boa", "bobina", "bobo", "boca", "bocina", "boda", "bodega", "boina", "bola", "bolero", "bolsa", "bomba", "bondad", "bonito", "bono", "bonsai", "borde", "borrar", "bosque", "bote", "botin", "boveda", "bozal", "bravo", "brazo", "brecha", "breve", "brillo", "brinco", "brisa", "broca", "broma", "bronce", "brote", "bruja", "brusco", "bruto", "buceo", "bucle", "bueno", "buey", "bufanda", "bufon", "buho", "buitre", "bulto", "burbuja", "burla", "burro", "buscar", "butaca", "buzon", "caballo", "cabeza", "cabina", "cabra", "cacao", "cadaver", "cadena", "caer", "cafe", "caida", "caiman", "caja", "cajon", "cal", "calamar", "calcio", "caldo", "calidad", "calle", "calma", "calor", "calvo", "cama", "cambio", "camello", "camino", "campo", "cana", "cancer", "candil", "canela", "canguro", "canica", "canon", "canto", "caoba", "caos", "capaz", "capitan", "capote", "captar", "capucha", "cara", "carbon", "carcel", "careta", "carga", "carino", "carne", "carpeta", "carro", "carta", "casa", "casco", "casero", "caspa", "castor", "catorce", "catre", "caudal", "causa", "cazo", "cebolla", "ceder", "cedro", "celda", "celebre", "celoso", "celula", "cemento", "ceniza", "centro", "cerca", "cerdo", "cereza", "cero", "cerrar", "certeza", "cesped", "cetro", "chacal", "chaleco", "champu", "chancla", "chapa", "charla", "chico", "chiste", "chivo", "choque", "choza", "chuleta", "chupar", "ciclon", "ciego", "cielo", "cien", "cierto", "cifra", "cigarro", "cima", "cinco", "cine", "cinta", "cipres", "circo", "ciruela", "cisne", "cita", "ciudad", "clamor", "clan", "claro", "clase", "clave", "cliente", "clima", "clinica", "cobre", "coccion", "cochino", "cocina", "coco", "codigo", "codo", "cofre", "coger", "cohete", "cojin", "cojo", "cola", "colcha", "colegio", "colgar", "colina", "collar", "colmo", "columna", "combate", "comer", "comida", "comodo", "compra", "conde", "conejo", "conga", "conocer", "consejo", "contar", "copa", "copia", "corazon", "corbata", "corcho", "cordon", "corona", "correr", "coser", "cosmos", "costa", "craneo", "crater", "crear", "crecer", "creido", "crema", "cria", "crimen", "cripta", "crisis", "cromo", "cronica", "croqueta", "crudo", "cruz", "cuadro", "cuarto", "cuatro", "cubo", "cubrir", "cuchara", "cuello", "cuento", "cuerda", "cuesta", "cueva", "cuidar", "culebra", "culpa", "culto", "cumbre", "cumplir", "cuna", "cuneta", "cuota", "cupon", "cupula", "curar", "curioso", "curso", "curva", "cutis", "dama", "danza", "dar", "dardo", "datil", "deber", "debil", "decada", "decir", "dedo", "defensa", "definir", "dejar", "delfin", "delgado", "delito", "demora", "denso", "dental", "deporte", "derecho", "derrota", "desayuno", "deseo", "desfile", "desnudo", "destino", "desvio", "detalle", "detener", "deuda", "dia", "diablo", "diadema", "diamante", "diana", "diario", "dibujo", "dictar", "diente", "dieta", "diez", "dificil", "digno", "dilema", "diluir", "dinero", "directo", "dirigir", "disco", "diseno", "disfraz", "diva", "divino", "doble", "doce", "dolor", "domingo", "don", "donar", "dorado", "dormir", "dorso", "dos", "dosis", "dragon", "droga", "ducha", "duda", "duelo", "dueno", "dulce", "duo", "duque", "durar", "dureza", "duro", "ebano", "ebrio", "echar", "eco", "ecuador", "edad", "edicion", "edificio", "editor", "educar", "efecto", "eficaz", "eje", "ejemplo", "elefante", "elegir", "elemento", "elevar", "elipse", "elite", "elixir", "elogio", "eludir", "embudo", "emitir", "emocion", "empate", "empeno", "empleo", "empresa", "enano", "encargo", "enchufe", "encia", "enemigo", "enero", "enfado", "enfermo", "engano", "enigma", "enlace", "enorme", "enredo", "ensayo", "ensenar", "entero", "entrar", "envase", "envio", "epoca", "equipo", "erizo", "escala", "escena", "escolar", "escribir", "escudo", "esencia", "esfera", "esfuerzo", "espada", "espejo", "espia", "esposa", "espuma", "esqui", "estar", "este", "estilo", "estufa", "etapa", "eterno", "etica", "etnia", "evadir", "evaluar", "evento", "evitar", "exacto", "examen", "exceso", "excusa", "exento", "exigir", "exilio", "existir", "exito", "experto", "explicar", "exponer", "extremo", "fabrica", "fabula", "fachada", "facil", "factor", "faena", "faja", "falda", "fallo", "falso", "faltar", "fama", "familia", "famoso", "faraon", "farmacia", "farol", "farsa", "fase", "fatiga", "fauna", "favor", "fax", "febrero", "fecha", "feliz", "feo", "feria", "feroz", "fertil", "fervor", "festin", "fiable", "fianza", "fiar", "fibra", "ficcion", "ficha", "fideo", "fiebre", "fiel", "fiera", "fiesta", "figura", "fijar", "fijo", "fila", "filete", "filial", "filtro", "fin", "finca", "fingir", "finito", "firma", "flaco", "flauta", "flecha", "flor", "flota", "fluir", "flujo", "fluor", "fobia", "foca", "fogata", "fogon", "folio", "folleto", "fondo", "forma", "forro", "fortuna", "forzar", "fosa", "foto", "fracaso", "fragil", "franja", "frase", "fraude", "freir", "freno", "fresa", "frio", "frito", "fruta", "fuego", "fuente", "fuerza", "fuga", "fumar", "funcion", "funda", "furgon", "furia", "fusil", "futbol", "futuro", "gacela", "gafas", "gaita", "gajo", "gala", "galeria", "gallo", "gamba", "ganar", "gancho", "ganga", "ganso", "garaje", "garza", "gasolina", "gastar", "gato", "gavilan", "gemelo", "gemir", "gen", "genero", "genio", "gente", "geranio", "gerente", "germen", "gesto", "gigante", "gimnasio", "girar", "giro", "glaciar", "globo", "gloria", "gol", "golfo", "goloso", "golpe", "goma", "gordo", "gorila", "gorra", "gota", "goteo", "gozar", "grada", "grafico", "grano", "grasa", "gratis", "grave", "grieta", "grillo", "gripe", "gris", "grito", "grosor", "grua", "grueso", "grumo", "grupo", "guante", "guapo", "guardia", "guerra", "guia", "guino", "guion", "guiso", "guitarra", "gusano", "gustar", "haber", "habil", "hablar", "hacer", "hacha", "hada", "hallar", "hamaca", "harina", "haz", "hazana", "hebilla", "hebra", "hecho", "helado", "helio", "hembra", "herir", "hermano", "heroe", "hervir", "hielo", "hierro", "higado", "higiene", "hijo", "himno", "historia", "hocico", "hogar", "hoguera", "hoja", "hombre", "hongo", "honor", "honra", "hora", "hormiga", "horno", "hostil", "hoyo", "hueco", "huelga", "huerta", "hueso", "huevo", "huida", "huir", "humano", "humedo", "humilde", "humo", "hundir", "huracan", "hurto", "icono", "ideal", "idioma", "idolo", "iglesia", "iglu", "igual", "ilegal", "ilusion", "imagen", "iman", "imitar", "impar", "imperio", "imponer", "impulso", "incapaz", "indice", "inerte", "infiel", "informe", "ingenio", "inicio", "inmenso", "inmune", "innato", "insecto", "instante", "interes", "intimo", "intuir", "inutil", "invierno", "ira", "iris", "ironia", "isla", "islote", "jabali", "jabon", "jamon", "jarabe", "jardin", "jarra", "jaula", "jazmin", "jefe", "jeringa", "jinete", "jornada", "joroba", "joven", "joya", "juerga", "jueves", "juez", "jugador", "jugo", "juguete", "juicio", "junco", "jungla", "junio", "juntar", "jupiter", "jurar", "justo", "juvenil", "juzgar", "kilo", "koala", "labio", "lacio", "lacra", "lado", "ladron", "lagarto", "lagrima", "laguna", "laico", "lamer", "lamina", "lampara", "lana", "lancha", "langosta", "lanza", "lapiz", "largo", "larva", "lastima", "lata", "latex", "latir", "laurel", "lavar", "lazo", "leal", "leccion", "leche", "lector", "leer", "legion", "legumbre", "lejano", "lena", "lengua", "lento", "leon", "leopardo", "lesion", "letal", "letra", "leve", "leyenda", "libertad", "libro", "licor", "lider", "lidiar", "lienzo", "liga", "ligero", "lima", "limite", "limon", "limpio", "lince", "lindo", "linea", "lingote", "lino", "linterna", "liquido", "liso", "lista", "litera", "litio", "litro", "llaga", "llama", "llanto", "llave", "llegar", "llenar", "llevar", "llorar", "llover", "lluvia", "lobo", "locion", "loco", "locura", "logica", "logro", "lombriz", "lomo", "lonja", "lote", "lucha", "lucir", "lugar", "lujo", "luna", "lunes", "lupa", "lustro", "luto", "luz", "maceta", "macho", "madera", "madre", "maduro", "maestro", "mafia", "magia", "mago", "maiz", "maldad", "maleta", "malla", "malo", "mama", "mambo", "mamut", "manana", "manco", "mando", "manejar", "manga", "maniqui", "manjar", "mano", "manso", "manta", "mapa", "maquina", "mar", "marco", "marea", "marfil", "margen", "marido", "marmol", "marron", "martes", "marzo", "masa", "mascara", "masivo", "matar", "materia", "matiz", "matriz", "maximo", "mayor", "mazorca", "mecha", "medalla", "medio", "medula", "mejilla", "mejor", "melena", "melon", "memoria", "menor", "mensaje", "mente", "menu", "mercado", "merengue", "merito", "mes", "meson", "meta", "meter", "metodo", "metro", "mezcla", "miedo", "miel", "miembro", "miga", "mil", "milagro", "militar", "millon", "mimo", "mina", "minero", "minimo", "minuto", "miope", "mirar", "misa", "miseria", "misil", "mismo", "mitad", "mito", "mochila", "mocion", "moda", "modelo", "moho", "mojar", "molde", "moler", "molino", "momento", "momia", "monarca", "moneda", "monja", "mono", "monto", "morada", "morder", "moreno", "morir", "morro", "morsa", "mortal", "mosca", "mostrar", "motivo", "mover", "movil", "mozo", "mucho", "mudar", "mueble", "muela", "muerte", "muestra", "mugre", "mujer", "mula", "muleta", "multa", "mundo", "muneca", "mural", "muro", "musculo", "museo", "musgo", "musica", "muslo", "nacar", "nacion", "nadar", "naipe", "naranja", "nariz", "narrar", "nasal", "natal", "nativo", "natural", "nausea", "naval", "nave", "navidad", "necio", "nectar", "negar", "negocio", "negro", "neon", "nervio", "neto", "neutro", "nevar", "nevera", "nicho", "nido", "niebla", "nieto", "ninez", "nino", "nitido", "nivel", "nobleza", "noche", "nomina", "noria", "norma", "norte", "nota", "noticia", "novato", "novela", "novio", "nube", "nuca", "nucleo", "nudillo", "nudo", "nuera", "nueve", "nuez", "nulo", "numero", "nutria", "oasis", "obeso", "obispo", "objeto", "obra", "obrero", "observar", "obtener", "obvio", "oca", "ocaso", "oceano", "ochenta", "ocho", "ocio", "ocre", "octavo", "octubre", "oculto", "ocupar", "ocurrir", "odiar", "odio", "odisea", "oeste", "ofensa", "oferta", "oficio", "ofrecer", "ogro", "oido", "oir", "ojo", "ola", "oleada", "olfato", "olivo", "olla", "olmo", "olor", "olvido", "ombligo", "onda", "onza", "opaco", "opcion", "opera", "opinar", "oponer", "optar", "optica", "opuesto", "oracion", "orador", "oral", "orbita", "orca", "orden", "oreja", "organo", "orgia", "orgullo", "oriente", "origen", "orilla", "oro", "orquesta", "oruga", "osadia", "oscuro", "osezno", "oso", "ostra", "otono", "otro", "oveja", "ovulo", "oxido", "oxigeno", "oyente", "ozono", "pacto", "padre", "paella", "pagina", "pago", "pais", "pajaro", "palabra", "palco", "paleta", "palido", "palma", "paloma", "palpar", "pan", "panal", "panico", "pantera", "panuelo", "papa", "papel", "papilla", "paquete", "parar", "parcela", "pared", "parir", "paro", "parpado", "parque", "parrafo", "parte", "pasar", "paseo", "pasion", "paso", "pasta", "pata", "patio", "patria", "pausa", "pauta", "pavo", "payaso", "peaton", "pecado", "pecera", "pecho", "pedal", "pedir", "pegar", "peine", "pelar", "peldano", "pelea", "peligro", "pellejo", "pelo", "peluca", "pena", "penon", "pensar", "peon", "peor", "pepino", "pequeno", "pera", "percha", "perder", "pereza", "perfil", "perico", "perla", "permiso", "perro", "persona", "pesa", "pesca", "pesimo", "pestana", "petalo", "petroleo", "pez", "pezuna", "picar", "pichon", "pie", "piedra", "pierna", "pieza", "pijama", "pilar", "piloto", "pimienta", "pina", "pino", "pintor", "pinza", "piojo", "pipa", "pirata", "pisar", "piscina", "piso", "pista", "piton", "pizca", "placa", "plan", "plata", "playa", "plaza", "pleito", "pleno", "plomo", "pluma", "plural", "pobre", "poco", "poder", "podio", "poema", "poesia", "poeta", "polen", "policia", "pollo", "polvo", "pomada", "pomelo", "pomo", "pompa", "poner", "porcion", "portal", "posada", "poseer", "posible", "poste", "potencia", "potro", "pozo", "prado", "precoz", "pregunta", "premio", "prensa", "preso", "previo", "primo", "principe", "prision", "privar", "proa", "probar", "proceso", "producto", "proeza", "profesor", "programa", "prole", "promesa", "pronto", "propio", "proximo", "prueba", "publico", "puchero", "pudor", "pueblo", "puerta", "puesto", "pulga", "pulir", "pulmon", "pulpo", "pulso", "puma", "punal", "puno", "punto", "pupa", "pupila", "pure", "quedar", "queja", "quemar", "querer", "queso", "quieto", "quimica", "quince", "quitar", "rabano", "rabia", "rabo", "racion", "radical", "raiz", "rama", "rampa", "rancho", "rango", "rapaz", "rapido", "rapto", "rasgo", "raspa", "rato", "rayo", "raza", "razon", "reaccion", "realidad", "rebano", "rebote", "recaer", "receta", "rechazo", "recoger", "recreo", "recto", "recurso", "red", "redondo", "reducir", "reflejo", "reforma", "refran", "refugio", "regalo", "regir", "regla", "regreso", "rehen", "reino", "reir", "reja", "relato", "relevo", "relieve", "relleno", "reloj", "remar", "remedio", "remo", "rencor", "rendir", "renta", "reparto", "repetir", "reposo", "reptil", "res", "rescate", "resina", "respeto", "resto", "resumen", "retiro", "retorno", "retrato", "reunir", "reves", "revista", "rey", "rezar", "rico", "riego", "rienda", "riesgo", "rifa", "rigido", "rigor", "rincon", "rinon", "rio", "riqueza", "risa", "ritmo", "rito", "rizo", "roble", "roce", "rociar", "rodar", "rodeo", "rodilla", "roer", "rojizo", "rojo", "romero", "romper", "ron", "ronco", "ronda", "ropa", "ropero", "rosa", "rosca", "rostro", "rotar", "rubi", "rubor", "rudo", "rueda", "rugir", "ruido", "ruina", "ruleta", "rulo", "rumbo", "rumor", "ruptura", "ruta", "rutina", "sabado", "saber", "sabio", "sable", "sacar", "sagaz", "sagrado", "sala", "saldo", "salero", "salir", "salmon", "salon", "salsa", "salto", "salud", "salvar", "samba", "sancion", "sandia", "sanear", "sangre", "sanidad", "sano", "santo", "sapo", "saque", "sardina", "sarten", "sastre", "satan", "sauna", "saxofon", "seccion", "seco", "secreto", "secta", "sed", "seguir", "seis", "sello", "selva", "semana", "semilla", "senal", "senda", "senor", "sensor", "separar", "sepia", "sequia", "ser", "serie", "sermon", "servir", "sesenta", "sesion", "seta", "setenta", "severo", "sexo", "sexto", "sidra", "siesta", "siete", "siglo", "signo", "silaba", "silbar", "silencio", "silla", "simbolo", "simio", "sirena", "sistema", "sitio", "situar", "sobre", "socio", "sodio", "sol", "solapa", "soldado", "soledad", "solido", "soltar", "solucion", "sombra", "sondeo", "sonido", "sonoro", "sonrisa", "sopa", "soplar", "soporte", "sordo", "sorpresa", "sorteo", "sosten", "sotano", "suave", "subir", "suceso", "sudor", "suegra", "suelo", "sueno", "suerte", "sufrir", "sujeto", "sultan", "sumar", "superar", "suplir", "suponer", "supremo", "sur", "surco", "sureno", "surgir", "susto", "sutil", "tabaco", "tabique", "tabla", "tabu", "taco", "tacto", "tajo", "talar", "talco", "talento", "talla", "talon", "tamano", "tambor", "tango", "tanque", "tapa", "tapete", "tapia", "tapon", "taquilla", "tarde", "tarea", "tarifa", "tarjeta", "tarot", "tarro", "tarta", "tatuaje", "tauro", "taza", "tazon", "teatro", "techo", "tecla", "tecnica", "tejado", "tejer", "tejido", "tela", "telefono", "tema", "temor", "templo", "tenaz", "tender", "tener", "tenis", "tenso", "teoria", "terapia", "terco", "termino", "ternura", "terror", "tesis", "tesoro", "testigo", "tetera", "texto", "tez", "tibio", "tiburon", "tiempo", "tienda", "tierra", "tieso", "tigre", "tijera", "tilde", "timbre", "timido", "timo", "tinta", "tio", "tipico", "tipo", "tira", "tiron", "titan", "titere", "titulo", "tiza", "toalla", "tobillo", "tocar", "tocino", "todo", "toga", "toldo", "tomar", "tono", "tonto", "topar", "tope", "toque", "torax", "torero", "tormenta", "torneo", "toro", "torpedo", "torre", "torso", "tortuga", "tos", "tosco", "toser", "toxico", "trabajo", "tractor", "traer", "trafico", "trago", "traje", "tramo", "trance", "trato", "trauma", "trazar", "trebol", "tregua", "treinta", "tren", "trepar", "tres", "tribu", "trigo", "tripa", "triste", "triunfo", "trofeo", "trompa", "tronco", "tropa", "trote", "trozo", "truco", "trueno", "trufa", "tuberia", "tubo", "tuerto", "tumba", "tumor", "tunel", "tunica", "turbina", "turismo", "turno", "tutor", "ubicar", "ulcera", "umbral", "una", "unidad", "unir", "universo", "uno", "untar", "urbano", "urbe", "urgente", "urna", "usar", "usuario", "util", "utopia", "uva", "vaca", "vacio", "vacuna", "vagar", "vago", "vaina", "vajilla", "vale", "valido", "valle", "valor", "valvula", "vampiro", "vara", "variar", "varon", "vaso", "vecino", "vector", "vehiculo", "veinte", "vejez", "vela", "velero", "veloz", "vena", "vencer", "venda", "veneno", "vengar", "venir", "venta", "venus", "ver", "verano", "verbo", "verde", "vereda", "verja", "verso", "verter", "via", "viaje", "vibrar", "vicio", "victima", "vida", "video", "vidrio", "viejo", "viernes", "vigor", "vil", "villa", "vinagre", "vinedo", "vino", "violin", "viral", "virgo", "virtud", "visor", "vispera", "vista", "vitamina", "viudo", "vivaz", "vivero", "vivir", "vivo", "volcan", "volumen", "volver", "voraz", "votar", "voto", "voz", "vuelo", "vulgar", "yacer", "yate", "yegua", "yema", "yerno", "yeso", "yodo", "yoga", "yogur", "zafiro", "zanja", "zapato", "zarza", "zona", "zorro", "zumo", "zurdo"]}</script>
+<script>// Las mismas cuentas que `sello.py`, para la página. Una prueba compara las dos.
+const Sello = (() => {
+  const VUELTAS = 600000, PALABRAS = 4, SE_APRUEBA = ['boceto.svg', 'pedido.json', 'propuesta.json', 'referencias'];
+  const de = t => new TextEncoder().encode(t), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  const blob = async datos => {
+    const c = de('blob ' + datos.length + '\0'), t = new Uint8Array(c.length + datos.length); t.set(c); t.set(datos, c.length);
+    return hex(await crypto.subtle.digest('SHA-1', t));
+  };
+  const huella = async (ruta, partes) => hex(await crypto.subtle.digest('SHA-256', de([ruta, ...Object.keys(partes).sort().map(n => n + ' ' + partes[n])].join('\n'))));
+  const limpia = f => (f.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').match(/[a-z]+/g) || []).join(' ');
+  const sirve = (f, lista) => { const p = limpia(f).split(' '); return p.length === PALABRAS && new Set(p).size === PALABRAS && p.every(x => lista.has(x)) };
+  const inventa = lista => { // con azar del aparato; sin sesgo, porque la lista mide una potencia de dos
+    const todas = [...lista], p = new Set();
+    while (p.size < PALABRAS) p.add(todas[crypto.getRandomValues(new Uint32Array(1))[0] % todas.length]);
+    return [...p].join(' ');
+  };
+  const llave = async (frase, lugar) => {
+    const k = await crypto.subtle.importKey('raw', de(limpia(frase)), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: de('motor-express ' + lugar), iterations: VUELTAS }, k, 256));
+  };
+  const firma = async (llave, ruta, d) => {
+    const k = await crypto.subtle.importKey('raw', llave, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    return hex(await crypto.subtle.sign('HMAC', k, de(JSON.stringify(['autorizo este gasto', ruta, d.huella, d.centavos, d.cuando, d.palabras, d.vistas]))));
+  };
+  return { SE_APRUEBA, blob, huella, limpia, sirve, inventa, llave, firma };
+})();
+if (typeof module !== 'undefined') module.exports = Sello;
+</script><script>// Lo mismo que `situacion.py`, con lo que la página leyó del repositorio. `v` es una versión:
+// {ultima, respuestas:[…], final:<id de Git o null>, huella, estado:<json o null>, rechazo:<json o null>, marca}
+const Situacion = (() => {
+  const LE_TOCA_AL_DUENO = ['por_aprobar', 'negada', 'por_ver_final'];
+  const situacion = (v, horas, ahora) => {
+    if (!v.ultima) return ['reemplazada', ''];
+    const d = v.respuestas[v.respuestas.length - 1] || {}, nota = String(d.nota || '');
+    if (v.final) {
+      if (d.final !== v.final) return ['por_ver_final', ''];
+      return d.tipo === 'visto_bueno' ? ['terminada', ''] : ['por_corregir', nota];
+    }
+    if (d.tipo === 'corregir' && (v.estado && Object.keys(v.estado).length || d.huella === v.huella)) return ['por_corregir', nota];
+    if (v.estado) {
+      const e = v.estado.estado;
+      if (e === 'lista') return ['sin_texto', ''];
+      return e === 'reservada' || e === 'enviada' ? ['produciendo', ''] : ['detenida', String(v.estado.razon || 'su estado no se entiende')];
+    }
+    if (d.tipo !== 'autorizar' || d.huella !== v.huella) return ['por_aprobar', ''];
+    const no = v.rechazo && v.rechazo.sello === v.marca ? v.rechazo : null;
+    if (no && !no.por_ahora) return ['negada', String(no.razon || '')];
+    if ((ahora - Date.parse(d.cuando)) / 1000 > horas * 3600) return ['negada', 'la autorización venció; hay que aprobarla otra vez'];
+    return no ? ['en_pausa', String(no.razon || '')] : ['autorizada', ''];
+  };
+  const version = n => { const m = /^(.+)-v([1-9]\d*)$/.exec(n); return m ? [m[1], Number(m[2])] : [n, 0] };
+  return { LE_TOCA_AL_DUENO, situacion, version };
+})();
+if (typeof module !== 'undefined') module.exports = Situacion;
+</script><script>// La entrada de la pantalla cuando se abre en un navegador: habla directo con GitHub, con la llave que el dueño guardó en su celular.
+// Responde igual que un conector, para que el resto de la página no sepa por dónde entró.
+const API = 'https://api.github.com';
+const Puerta = (d, almacen, pide, dormir = ms => new Promise(r => setTimeout(r, ms))) => {
+  const lugar = 'llave de ' + d.dueno + '/' + d.repositorio, no = (claro, seguro, code = 'github') => ({ code, claro, seguro }); // seguro: se sabe que no quedó guardado
+  const llave = () => { try { return almacen().getItem(lugar) || '' } catch (e) { return '' } };
+  const vieja = () => { try { return !!llave() && Date.now() - Number(almacen().getItem(lugar + ', desde')) > 80 * 864e5 } catch (e) { return false } }; // se crea de 90 días
+  const llama = async (ruta, k, a = {}) => {
+    let r; try { r = await pide(API + ruta, { ...a, cache: 'no-store', credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(30000), headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + k } }) } catch (e) { throw no('No hubo conexión con GitHub.') }
+    if (r.ok) return r;
+    if (r.status === 401) throw no('Tu llave venció o la anularon. Crea otra.', true, 'sin_llave');
+    if (r.status === 429 || r.status === 403 && (r.headers.get('x-ratelimit-remaining') === '0' || r.headers.get('retry-after'))) throw no('GitHub pidió esperar un rato. Inténtalo en unos minutos.', true);
+    if (r.status === 403) throw no(a.method ? 'Tu llave no tiene permiso para guardar. Crea otra con «Contents» en «Read and write».' : 'Tu llave no tiene permiso para leer.', true);
+    if (r.status === 404) throw no('GitHub no lo encontró, o tu llave no alcanza ese repositorio.', true);
+    throw Object.assign(no('GitHub respondió con el error ' + r.status + '.', r.status < 500), { estado: r.status });
+  };
+  const ruta = (a, mas = '') => '/repos/' + [a.owner, a.repo].map(encodeURIComponent).join('/') + '/contents/' + a.path.split('/').map(encodeURIComponent).join('/') + mas;
+  const base64 = t => { let s = ''; for (const b of new TextEncoder().encode(t)) s += String.fromCharCode(b); return btoa(s) };
+
+  const callTool = async (_, herramienta, a) => {
+    const k = llave(); if (!k) throw no('Falta tu llave de GitHub.', true, 'sin_llave');
+    if (herramienta === 'get_file_contents') {
+      let v = await (await llama(ruta(a, '?ref=' + encodeURIComponent(a.ref)), k)).json();
+      if (Array.isArray(v)) return { content: [{ type: 'text', text: JSON.stringify(v.map(({ name, sha, type, size }) => ({ name, sha, type, size }))) }] };
+      if (v.encoding === 'none') v = await (await llama('/repos/' + [a.owner, a.repo].map(encodeURIComponent).join('/') + '/git/blobs/' + v.sha, k)).json(); // de más de 1 MB llega vacío
+      if (v.encoding !== 'base64') throw no(a.path.split('/').pop() + ' pesa demasiado para abrirlo aquí.', true);
+      return { content: [{ type: 'resource', resource: { blob: v.content.replace(/\s/g, '') } }] };
+    }
+    const cuerpo = JSON.stringify({ message: a.message, branch: a.branch, content: base64(a.content) });
+    for (let i = 0; ; i++) {
+      try { await llama(ruta(a), k, { method: 'PUT', body: cuerpo }); return { content: [] } }
+      catch (e) { if (e.estado !== 409 || i === 3) throw e; await dormir(700 * (i + 1)) } // otro guardó en la rama en ese instante: no quedó y se repite el mismo archivo
+    }
+  };
+
+  // Devuelve null si sirve y quedó guardada, o qué está mal
+  const guarda = async texto => {
+    const k = texto.trim();
+    if (!/^github_pat_\w{30,}$/.test(k)) return 'Eso no parece la llave completa. Empieza por «github_pat_».';
+    try {
+      await llama('/repos/' + d.dueno + '/' + d.repositorio + '/contents/piezas?ref=' + encodeURIComponent('refs/heads/' + d.rama), k);
+      await llama('/repos/' + d.dueno + '/' + d.repositorio + '/git/blobs', k, { method: 'POST', body: '{"content":""}' }); // prueba que puede guardar, sin dejar nada en ninguna rama
+      const mas = (await (await llama('/user/repos?visibility=private&per_page=10', k)).json()).filter(x => x.name.toLowerCase() !== d.repositorio.toLowerCase());
+      if (mas.length) return 'Esa llave abre también otros repositorios tuyos. Haz una que abra solo «' + d.repositorio + '».';
+    } catch (e) { return e.claro || 'No pude probar la llave.' }
+    try { almacen().setItem(lugar, k); almacen().setItem(lugar + ', desde', String(Date.now())) } catch (e) { return 'Este navegador no deja guardar la llave. Ábrela en una ventana normal, no en una privada.' }
+    return null;
+  };
+  const olvida = () => { try { almacen().removeItem(lugar) } catch (e) { return false } return true };
+  return { callTool, llave, vieja, guarda, olvida };
+};
+if (typeof module !== 'undefined') module.exports = { Puerta };
+</script><script>// La pantalla de las piezas. No guarda nada propio: cada vez lee del repositorio, y cada respuesta es un archivo nuevo ahí.
+const SEGURO_QUE_NO = ['server_not_connected', 'needs_reauth', 'consent_required', 'approval_required', 'not_in_manifest', 'blocked_by_policy']; // los demás errores pueden llegar aunque se haya guardado
+const PORQUE = { server_not_connected: 'GitHub no está conectado en la aplicación donde abriste esta página.', needs_reauth: 'Hay que volver a entrar a GitHub.', consent_required: 'Falta tu permiso para usar GitHub en esta página.', approval_required: 'Falta tu permiso para usar GitHub en esta página.' };
+const porque = e => { if (e && e.code === 'sin_llave') { document.querySelector('#llave').open = true; document.querySelector('#nueva-llave').hidden = false } return PORQUE[e && e.code] || (e && e.claro) || 'GitHub no respondió bien (' + String((e && (e.code || e.message)) || 'error').slice(0, 120) + ').' };
+const FECHA = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)$/; // la misma forma que exige el motor
+const falla = claro => ({ code: 'no_se_entiende', claro });
+
+function repositorio(mcp, d, Sello, Situacion, dormir = ms => new Promise(r => setTimeout(r, ms))) {
+  const repo = { owner: d.dueno, repo: d.repositorio };
+  let turnos = 6; const espera = [];
+  const pide = async (herramienta, a) => { // de a seis: con muchas piezas GitHub frena
+    if (!turnos) await new Promise(r => espera.push(r)); else turnos--;
+    try { return (await mcp.callTool(d.conector, herramienta, { ...repo, ...a }, { cache: false })).content || [] } finally { espera.length ? espera.shift()() : turnos++ }
+  };
+  const lee = ruta => pide('get_file_contents', { path: ruta, ref: 'refs/heads/' + d.rama });
+  const carpeta = async ruta => { // {nombre: {sha, type}}
+    for (const b of await lee(ruta)) {
+      let v; try { v = JSON.parse(b.resource ? b.resource.text : b.text) } catch (e) { continue } // el primer bloque suele ser un aviso
+      if (Array.isArray(v)) return Object.fromEntries(v.map(x => [x.name, x]));
+    }
+    throw falla('No se entiende la carpeta ' + ruta + '.');
+  };
+  const bytes = async (ruta, sha) => { // comprueba que llegó el archivo que se anunció, completo
+    for (const b of await lee(ruta)) {
+      const r = b.resource || {}, crudo = b.type === 'image' ? b.data : r.blob;
+      const v = crudo != null ? Uint8Array.from(atob(crudo), c => c.charCodeAt(0)) : r.text != null ? new TextEncoder().encode(r.text) : null;
+      if (v && await Sello.blob(v) === sha) return v;
+    }
+    throw falla(ruta.split('/').pop() + ' cambió mientras lo leía o llegó incompleto.');
+  };
+  const json = async (ruta, sha) => {
+    const t = new TextDecoder().decode(await bytes(ruta, sha));
+    try { const v = JSON.parse(t); if (v && typeof v === 'object' && !Array.isArray(v)) return v } catch (e) { throw falla(ruta.split('/').pop() + ' está dañado.') }
+    throw falla(ruta.split('/').pop() + ' está dañado.');
+  };
+  const imagen = async (ruta, sha) => {
+    const v = await bytes(ruta, sha); let t = '';
+    if (ruta.endsWith('.svg') && /<(?!\/?(svg|g|path|rect|circle|ellipse|line|polyline|polygon|defs|linearGradient|radialGradient|stop|clipPath|title|desc)[\s/>])/.test(new TextDecoder().decode(v))) throw falla('El dibujo trae algo que no se permite.');
+    for (let i = 0; i < v.length; i += 32768) t += String.fromCharCode(...v.subarray(i, i + 32768));
+    const tipo = { svg: 'svg+xml', png: 'png', webp: 'webp' }[ruta.split('.').pop().toLowerCase()] || 'jpeg';
+    return 'data:image/' + tipo + ';base64,' + btoa(t); // como imagen, un dibujo no puede correr programas ni pedir nada afuera
+  };
+
+  // Las versiones más nuevas de cada pieza: [{cliente, nombre}]
+  const lista = async () => {
+    const clientes = Object.values(await carpeta('piezas')).filter(x => x.type === 'dir').map(x => x.name);
+    return (await Promise.all(clientes.map(async cliente => {
+      const altas = new Map();
+      try { for (const x of Object.values(await carpeta('piezas/' + cliente))) if (x.type === 'dir') { const [b, n] = Situacion.version(x.name); if (!altas.has(b) || altas.get(b)[0] < n) altas.set(b, [n, x.name]) } }
+      catch (e) { return [{ cliente, nombre: null, error: e }] }
+      return [...altas.values()].map(([, nombre]) => ({ cliente, nombre }));
+    }))).flat();
+  };
+
+  const huellaDe = async (ruta, hay) => Sello.SE_APRUEBA.every(n => hay[n]) ? Sello.huella(ruta, Object.fromEntries(Sello.SE_APRUEBA.map(n => [n, hay[n].sha]))) : null;
+
+  const una = async ({ cliente, nombre }) => {
+    const corta = cliente + '/' + nombre, ruta = 'piezas/' + corta, [hermanas, hay] = await Promise.all([carpeta('piezas/' + cliente), carpeta(ruta)]);
+    const [base, n] = Situacion.version(nombre), ultima = !Object.keys(hermanas).some(x => hermanas[x].type === 'dir' && Situacion.version(x)[0] === base && Situacion.version(x)[1] > n);
+    const dichas = hay.respuestas ? await carpeta(ruta + '/respuestas') : {}, si = f => hay[f] ? json(ruta + '/' + f, hay[f].sha) : null;
+    const [textos, estado, rechazo, ...respuestas] = await Promise.all([si('propuesta.json'), si('estado.json'), hay['rechazo.json'] ? si('rechazo.json').catch(() => null) : null, ...Object.values(dichas).map(x => json(ruta + '/respuestas/' + x.name, x.sha).then(r => ({ ...r, archivo: x.name })))]);
+    if (!textos || !hay['boceto.svg']) throw falla(textos ? 'Le falta el dibujo.' : 'Le faltan sus textos.');
+    if (respuestas.some(r => !['autorizar', 'corregir', 'visto_bueno'].includes(r.tipo) || !FECHA.test(r.cuando) || Number.isNaN(Date.parse(r.cuando)) || !Array.isArray(r.vistas))) throw falla('Una de tus respuestas guardadas no se entiende.');
+    respuestas.sort((a, b) => a.vistas.length - b.vistas.length || (a.tipo === 'corregir') - (b.tipo === 'corregir') || Date.parse(a.cuando) - Date.parse(b.cuando)); // el mismo orden que el motor
+    const finales = Object.keys(hay).filter(x => x.startsWith('final.')); if (finales.length > 1) throw falla('Tiene más de una imagen final.');
+    const v = { cliente, nombre, base, version: n, ruta, corta, ultima, textos, estado, rechazo, respuestas, hay, final: finales.length ? hay[finales[0]].sha : null, archivoFinal: finales[0], huella: await huellaDe(corta, hay), marca: await Sello.huella('respuestas', Object.fromEntries(Object.values(dichas).map(x => [x.name, x.sha]))) };
+    [v.situacion, v.detalle] = Situacion.situacion(v, d.horas, Date.now());
+    if (!v.huella && !v.final && !v.estado) throw falla('Le falta el pedido o las fotos.');
+    return v;
+  };
+
+  // La que manda hoy: si entró una versión más nueva, es esa
+  const actual = async v => {
+    const x = await una(v); if (x.ultima) return x;
+    const l = Object.keys(await carpeta('piezas/' + v.cliente)).filter(n => Situacion.version(n)[0] === x.base).sort((a, b) => Situacion.version(b)[1] - Situacion.version(a)[1]);
+    return una({ cliente: v.cliente, nombre: l[0] });
+  };
+
+  // Guarda solo si sigue siendo lo que se vio. Devuelve {paso, error, v}
+  const responde = async (v, respuesta) => {
+    const ahora = await actual(v);
+    if (ahora.nombre !== v.nombre || ahora.huella !== v.huella || ahora.final !== v.final || ahora.situacion !== v.situacion || ahora.marca !== v.marca) return { paso: 'cambio', v: ahora };
+    const cuando = new Date().toISOString(), r = { tipo: respuesta.tipo, cuando, huella: v.huella, final: v.final, vistas: v.respuestas.map(x => x.archivo).sort() };
+    if (respuesta.tipo === 'corregir') r.nota = respuesta.nota;
+    if (respuesta.tipo === 'autorizar') {
+      Object.assign(r, { centavos: v.textos.centavos, palabras: respuesta.palabras });
+      r.firma = await Sello.firma(await Sello.llave(respuesta.frase, [d.dueno, d.repositorio, d.rama].join('/')), v.corta, r);
+    }
+    const archivo = cuando.replace(/[-:.]/g, '') + '-' + r.tipo + '-' + Math.random().toString(36).slice(2, 6) + '.json';
+    let error = null, no = false; // solo un rechazo al guardar prueba que no quedó; un fallo al mirar después, no
+    try { await pide('create_or_update_file', { branch: d.rama, path: v.ruta + '/respuestas/' + archivo, message: v.corta + ': ' + { autorizar: 'aprobada', corregir: 'pide un cambio', visto_bueno: 'visto bueno' }[r.tipo], content: JSON.stringify(r, null, 2) + '\n' }) } catch (e) { error = e; no = !!e.seguro || SEGURO_QUE_NO.includes(e.code); await dormir(4000) }
+    for (let i = 0; i < 3; i++) { // se mira antes de decir que quedó
+      try { const x = await una(v); if (x.respuestas.some(y => y.cuando === cuando && y.tipo === r.tipo)) return { paso: 'guardada', v: x.ultima ? x : await actual(v) } } catch (e) { error = error || e }
+      if (no) return { paso: 'sin_guardar', error };
+      await dormir(3000);
+    }
+    return { paso: 'incierto', error };
+  };
+  const pedido = async v => { const p = await json(v.ruta + '/pedido.json', v.hay['pedido.json'].sha); return String(p.prompt || '') };
+  const fotos = async v => Object.values(await carpeta(v.ruta + '/referencias'));
+  return { lista, una, actual, responde, imagen, pedido, fotos };
+}
+
+if (typeof document !== 'undefined') (async () => {
+  const d = JSON.parse(document.getElementById('datos').textContent), palabras = new Set(d.palabras), $ = s => document.querySelector(s);
+  const crea = (t, clase, texto) => { const e = document.createElement(t); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e }; // los textos entran como texto, nunca como código
+  const boton = (texto, clase, haz) => { const b = crea('button', clase, texto); b.type = 'button'; b.onclick = haz; return b };
+  const bonito = s => { const t = s.replaceAll('-', ' '); return t[0].toUpperCase() + t.slice(1) };
+  const GRUPOS = [['Espera tu respuesta', v => Situacion.LE_TOCA_AL_DUENO.includes(v.situacion)], ['En marcha', v => !['terminada', ...Situacion.LE_TOCA_AL_DUENO].includes(v.situacion)], ['Terminadas', v => v.situacion === 'terminada']];
+  const DICE = { por_aprobar: '', negada: 'No se produjo y no se gastó nada en este intento.', por_ver_final: 'La imagen final está lista para tu visto bueno.', autorizada: 'Aprobada. Suele empezar en un minuto; si se demora, se intenta sola cada tres horas.', produciendo: 'Haciendo la imagen…', en_pausa: 'Aprobada, pero en pausa. Sigue sola cuando se arregle.', por_corregir: 'Tu corrección está guardada. La IA la lee y entrega una versión nueva.', sin_texto: 'La imagen salió. Falta que la IA la revise y le ponga el texto.', detenida: 'Se detuvo y pudo haberse cobrado. No se repite sin tu permiso.', terminada: 'Tiene tu visto bueno.', reemplazada: 'Hay una versión más nueva.' };
+  let enCurso = 0, repo = null, piezas = [], filtro = '', vuelta = 0, leida = 0;
+  const estado = t => { $('#estado').textContent = t };
+
+  const foto = (v, archivo, alt, sha, principal) => {
+    const caja = crea('div', 'foto'), i = crea('img'); i.alt = alt; caja.append(i); caja.classList.add('cargando');
+    const trae = async () => { try { i.src = await repo.imagen(v.ruta + '/' + archivo, sha || v.hay[archivo].sha); await i.decode(); caja.classList.remove('cargando'); v.porVer?.delete(archivo) } catch (e) { caja.replaceChildren(crea('p', 'mal', 'No pude mostrar esta imagen. ' + porque(e)), boton('Volver a intentar', '', () => { caja.replaceChildren(i); trae() })) } };
+    if (principal) v.porVer = new Set([archivo]); trae(); return caja;
+  };
+  const plegado = (titulo, llena) => { const x = crea('details'); x.append(crea('summary', '', titulo)); let ya = false; x.ontoggle = () => { if (x.open && !ya) { ya = true; llena(x) } }; return x };
+
+  const responder = (v, art) => {
+    const zona = crea('div', 'acciones'), aviso = crea('p', 'aviso'); aviso.setAttribute('role', 'status');
+    const manda = async (r, boton1) => {
+      if (!v.porVer || v.porVer.size) { aviso.textContent = 'Primero tiene que verse la imagen completa.'; return }
+      if (r.tipo !== 'corregir' && zona.querySelector('textarea')?.value.trim()) { aviso.textContent = 'Escribiste una corrección y no la has guardado. Guárdala, o bórrala si ya no la quieres. No aprobé nada.'; return }
+      zona.querySelectorAll('button,input,textarea').forEach(b => b.disabled = true); aviso.textContent = r.tipo === 'autorizar' ? 'Firmando y guardando…' : 'Guardando…';
+      let x; enCurso++; try { x = await repo.responde(v, r) } catch (e) { x = { paso: 'sin_guardar', error: e } } finally { enCurso-- }
+      if (x.paso === 'guardada') { cambia(v, x.v, x.v.nombre === v.nombre ? 'Guardado.' : 'Guardado, pero mientras tanto entró una versión nueva. Es esta: mírala.'); return }
+      if (x.paso === 'cambio') { cambia(v, x.v, 'Cambió mientras la veías y no guardé nada. Esta es la actual: mírala otra vez.' + (r.nota ? ' Tu nota sigue abajo, sin guardar.' : ''), true, r.nota); return }
+      if (x.paso === 'incierto') { aviso.textContent = 'No sé si quedó guardada. ' + porque(x.error) + ' Toca «Actualizar» y mira antes de responder otra vez.'; return }
+      zona.querySelectorAll('button,input,textarea').forEach(b => b.disabled = false); aviso.textContent = 'No se guardó. ' + porque(x.error) + ' Puedes intentarlo otra vez.';
+    };
+    const arrepentido = v.situacion === 'por_corregir'; // pidió un cambio y prefiere dejarla como está
+    if (['por_aprobar', 'negada'].includes(v.situacion) || arrepentido && !v.estado && !v.final) {
+      const c = v.textos.centavos;
+      if (!Number.isInteger(c) || c <= 0) { aviso.textContent = 'No dice cuánto cuesta, así que no se puede aprobar.' } else {
+        const ir = boton(arrepentido ? 'Aprobar así, sin el cambio' : 'Aprobar y producir', arrepentido ? '' : 'si', () => { ir.hidden = true; paso.hidden = false; frase.focus() }), paso = crea('div', 'paso'); paso.hidden = true;
+        const rotulo = crea('label', '', 'Escribe o dicta tu frase secreta para gastar hasta ' + c + ' centavos'), frase = crea('input'); frase.id = 'f-' + v.corta; rotulo.htmlFor = frase.id;
+        Object.assign(frase, { type: 'text', autocomplete: 'off', spellcheck: false }); frase.setAttribute('autocapitalize', 'none');
+        const ya = boton('Sí, gastar hasta ' + c + ' centavos', 'si', () => {
+          const f = frase.value; if (!Sello.sirve(f, palabras)) { aviso.textContent = 'Esa no es tu frase: son cuatro palabras distintas de las que te dio esta página. Revisa cómo quedó escrita.'; return }
+          frase.value = ''; manda({ tipo: 'autorizar', frase: f, palabras: 'Escribió su frase y tocó «Sí, gastar hasta ' + c + ' centavos» en «' + v.textos.nombre + '»' });
+        });
+        paso.append(rotulo, frase, ya, boton('Cancelar', '', () => { frase.value = ''; paso.hidden = true; ir.hidden = false; aviso.textContent = '' })); zona.append(ir, paso);
+      }
+    }
+    if (v.situacion === 'por_ver_final' || arrepentido && v.final) zona.append(boton(arrepentido ? 'Dar visto bueno así' : 'Dar visto bueno', arrepentido ? '' : 'si', () => manda({ tipo: 'visto_bueno' })));
+    if (v.situacion !== 'reemplazada' && v.situacion !== 'produciendo') {
+      const abre = boton(v.situacion === 'terminada' ? 'Pedir un cambio' : 'Corregir', '', () => { caja.hidden = !caja.hidden; if (!caja.hidden) nota.focus() }), caja = crea('div', 'paso'); caja.hidden = true;
+      const rotulo = crea('label', '', '¿Qué cambio?'), nota = crea('textarea'); nota.id = 'n-' + v.corta; rotulo.htmlFor = nota.id; nota.rows = 3; nota.maxLength = 1500;
+      caja.append(rotulo, nota, boton('Guardar corrección', 'oscuro', () => { const n = nota.value.trim(); n ? manda({ tipo: 'corregir', nota: n }) : aviso.textContent = 'Escribe qué quieres cambiar.' })); zona.append(abre, caja);
+    }
+    zona.append(aviso); return zona;
+  };
+
+  const tarjeta = (v, dicho, mal) => {
+    const art = crea('article'); art.dataset.pieza = v.nombre ? v.cliente + '/' + v.nombre : v.cliente;
+    if (v.error) {
+      art.append(crea('h3', '', v.nombre ? bonito(v.nombre) : bonito(v.cliente)), crea('p', 'cliente', bonito(v.cliente)), crea('p', 'mal', 'No pude leerla. ' + porque(v.error) + ' No te muestro nada viejo en su lugar.'), boton('Volver a intentar', '', () => v.nombre ? relee(v) : actualiza())); return art;
+    }
+    const t = v.textos, dato = (a, b) => { const x = crea('div'); x.append(crea('dt', '', a), crea('dd', '', b)); return x };
+    art.append(crea('h3', '', t.nombre), crea('p', 'cliente', bonito(v.cliente) + (v.version > 1 ? ' · versión ' + v.version : '')));
+    const cuerpo = x => {
+      const datos = crea('dl'); datos.append(dato('Objetivo', t.objetivo), dato('Hacer sentir', t.hacer_sentir));
+      if (v.version > 1 && t.cambios) x.append(crea('p', 'cambios', 'Qué cambió: ' + t.cambios));
+      if (v.final) x.append(foto(v, v.archivoFinal, t.que_pasa, null, true)); else {
+        const pieza = crea('div', 'pieza'), textos = crea('div', 'textos'); textos.append(crea('p', 'titulo', t.titulo), crea('p', 'subtitulo', t.subtitulo)); if (t.llamado) textos.append(crea('p', 'llamado', t.llamado));
+        pieza.append(foto(v, 'boceto.svg', t.descripcion_dibujo, null, true), textos); x.append(pieza);
+      }
+      x.append(datos); if (!v.final && !v.estado) x.append(crea('p', 'costo', 'Costo máximo: ' + t.centavos + ' centavos'));
+      if (v.final) x.append(plegado('Ver el dibujo', y => y.append(foto(v, 'boceto.svg', t.descripcion_dibujo))));
+      if (v.estado && v.hay[v.estado.imagen] && !v.final) x.append(plegado('Ver la imagen sin texto', y => y.append(foto(v, v.estado.imagen, 'La imagen que salió'))));
+      if (v.hay['pedido.json'] && !v.final && !v.estado) x.append(plegado('Ver el pedido y las fotos', async y => {
+        try { const [p, f] = await Promise.all([repo.pedido(v), repo.fotos(v)]); y.append(crea('p', 'pedido', p)); f.forEach(z => y.append(foto(v, 'referencias/' + z.name, 'Foto del producto', z.sha))) } catch (e) { y.append(crea('p', 'mal', 'No pude leer el pedido. ' + porque(e))) }
+      }));
+      const que = [DICE[v.situacion], v.detalle && (v.situacion === 'por_corregir' ? 'Pediste: ' : 'Razón: ') + v.detalle].filter(Boolean).join(' ');
+      if (dicho) x.append(crea('p', mal ? 'mal' : 'dicho', dicho)); if (que) x.append(crea('p', 'como-va', que));
+      if (t.texto_publicacion && v.final) x.append(plegado('Texto de la publicación', y => {
+        const p = crea('p', 'publicar', t.texto_publicacion), b = boton('Copiar texto', 'oscuro', async () => { try { await navigator.clipboard.writeText(t.texto_publicacion); b.textContent = '✓ Copiado' } catch (e) { b.textContent = 'Mantén presionado el texto y toca Copiar' } setTimeout(() => b.textContent = 'Copiar texto', 4000) }); y.append(p, b);
+      }));
+      x.append(responder(v, art));
+    };
+    v.situacion === 'terminada' && !dicho ? art.append(plegado('Ver la pieza', cuerpo)) : cuerpo(art);
+    return art;
+  };
+
+  const hechas = new Map(); // cada tarjeta se arma una vez: filtrar o responder otra no borra lo que esté escribiendo ni sus avisos
+  const suya = v => { if (!hechas.has(v)) hechas.set(v, tarjeta(v)); return hechas.get(v) };
+  const pinta = () => {
+    for (const v of hechas.keys()) if (!piezas.includes(v)) hechas.delete(v);
+    const donde = $('#piezas'); donde.replaceChildren(); const vistas = piezas.filter(v => !filtro || v.cliente === filtro);
+    const malas = vistas.filter(v => v.error); if (malas.length) donde.append(crea('h2', '', 'No se pudieron leer'), ...malas.map(suya));
+    for (const [titulo, cabe] of GRUPOS) { const g = vistas.filter(v => !v.error && cabe(v)); if (g.length) donde.append(crea('h2', '', titulo + ' (' + g.length + ')'), ...g.map(suya)) }
+    if (!vistas.length) donde.append(crea('p', '', 'No hay piezas todavía.'));
+    const clientes = [...new Set(piezas.map(v => v.cliente))].sort(), f = $('#filtro'); f.hidden = clientes.length < 2;
+    f.replaceChildren(...['', ...clientes].map(c => { const b = boton(c ? bonito(c) : 'Todos', c === filtro ? 'activo' : '', () => { filtro = c; pinta() }); b.setAttribute('aria-pressed', c === filtro); return b }));
+    clearTimeout(vuelta); if (piezas.some(v => ['autorizada', 'produciendo'].includes(v.situacion))) vuelta = setTimeout(sigue, 20000);
+  };
+  const ordena = () => piezas.sort((a, b) => String((b.textos || {}).entregada || '').localeCompare(String((a.textos || {}).entregada || '')));
+  const cambia = (antes, nueva, dicho, mal, nota) => { piezas = piezas.map(v => v === antes ? nueva : v); const t = tarjeta(nueva, dicho, mal); hechas.set(nueva, t);
+    if (nota) { const c = t.querySelector('textarea'); c ? (c.value = nota, c.parentElement.hidden = false) : t.append(crea('p', 'publicar', 'Lo que habías escrito: ' + nota)) } // lo que escribió no se pierde; la frase secreta sí se borra
+    if (filtro && filtro !== nueva.cliente) filtro = ''; pinta(); document.querySelector('[data-pieza="' + CSS.escape(nueva.corta) + '"]')?.scrollIntoView({ block: 'start' }) };
+  const alguna = s => [...hechas.values()].flatMap(t => [...t.querySelectorAll(s)]); // también las que el filtro esconde
+  const guardando = () => enCurso > 0, escrito = () => alguna('input,textarea').map(x => x.value).join('\n').trim(), escribiendo = () => !!escrito();
+  const ocupada = () => guardando() || escribiendo() || alguna('.paso:not([hidden])').length > 0;
+  const sigue = async () => { // solo las que están en marcha, y sin quitarle de las manos lo que esté escribiendo
+    if (ocupada() || document.hidden) { vuelta = setTimeout(sigue, 20000); return }
+    const nuevas = await Promise.all(piezas.map(v => ['autorizada', 'produciendo'].includes(v.situacion) ? repo.actual(v).catch(error => ({ cliente: v.cliente, nombre: v.nombre, corta: v.corta, error })) : v));
+    if (ocupada()) { vuelta = setTimeout(sigue, 20000); return } const y = scrollY; piezas = nuevas; pinta(); scrollTo(0, y);
+  };
+  let turno = 0;
+  const leer = async () => {
+    const mio = ++turno; clearTimeout(vuelta); piezas = []; hechas.clear(); $('#piezas').replaceChildren(); $('#filtro').hidden = true; $('#actualizar').disabled = true; estado('Leyendo tus piezas…'); // lo anterior se quita antes de leer: nunca queda algo viejo en pantalla
+    try {
+      const l = await repo.lista(); let van = 0; const nuevas = await Promise.all(l.map(x => (x.error ? Promise.reject(x.error) : repo.una(x).catch(e => e.code === 'no_se_entiende' ? repo.una(x) : Promise.reject(e))).catch(error => ({ ...x, error })).finally(() => { if (mio === turno) estado('Leyendo tus piezas… ' + (++van) + ' de ' + l.length) })));
+      if (mio !== turno) return; piezas = nuevas; ordena(); leida = Date.now(); if (filtro && !piezas.some(v => v.cliente === filtro)) filtro = ''; pinta(); estado('Leído a las ' + new Date().toLocaleTimeString('es', { hour: 'numeric', minute: '2-digit' }) + (d.rama === 'produccion' ? '' : ' · ENSAYO, rama ' + d.rama));
+    } catch (e) { if (mio === turno) estado('No pude leer tus piezas. ' + porque(e) + ' No te muestro nada viejo en su lugar.') }
+    if (mio === turno) $('#actualizar').disabled = false;
+  };
+
+  const relee = async v => { // solo esa: las demás tarjetas ni se tocan
+    const suyo = hechas.get(v)?.querySelector('button'); if (suyo) suyo.disabled = true;
+    const x = await repo.actual(v).catch(error => ({ cliente: v.cliente, nombre: v.nombre, corta: v.corta, error })); piezas = piezas.map(y => y === v ? x : y); pinta();
+  };
+  let avisado = '';
+  const actualiza = () => {
+    if (guardando()) { estado('Espera: estoy guardando tu respuesta.'); return }
+    if (escribiendo() && avisado !== escrito()) { avisado = escrito(); estado('Tienes algo escrito sin guardar. Si tocas «Actualizar» otra vez, se borra.'); return }
+    avisado = ''; leer();
+  };
+  $('#actualizar').onclick = actualiza;
+  $('#inventar').onclick = () => { $('#mi-frase').textContent = Sello.inventa(palabras); $('#guardar-frase').hidden = false; $('#inventar').textContent = 'Inventar otra' };
+  $('#a-github').href = 'https://github.com/' + d.dueno + '/' + d.repositorio + '/settings/secrets/actions';
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && repo && leida && Date.now() - leida > 300000 && !ocupada()) leer() });
+  const entra = mcp => { repo = repositorio(mcp, d, Sello, Situacion); leer() };
+  if (typeof Puerta === 'undefined') { // dentro de una aplicación que presta su conector
+    let mcp; try { mcp = await claude.use('mcp') } catch (e) { estado('No pude leer tus piezas. ' + (PORQUE[e && e.code] || 'Ábrela dentro de la aplicación donde te dieron el enlace.')); return }
+    entra(mcp); return;
+  }
+  if (window.top !== window.self) { estado('Esta página no se abre dentro de otra. Abre su enlace directo.'); return } // otra página podría taparla y hacerle tocar un botón
+  const puerta = Puerta(d, () => localStorage, (...a) => fetch(...a)), caja = $('#llave'), pega = $('#pega-llave'), dice = $('#dice-llave');
+  const muestra = () => { const hay = !!puerta.llave(); caja.hidden = false; if (!hay) caja.open = true; else if ($('#por-vencer').hidden) caja.open = false; $('#nueva-llave').hidden = hay; $('#con-llave').hidden = !hay; if (!hay) { clearTimeout(vuelta); turno++; piezas = []; pinta(); $('#piezas').replaceChildren(); $('#actualizar').disabled = true; estado('Falta tu llave de GitHub en este celular.') } };
+  $('#crea-llave').href = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'Pantalla ' + d.repositorio, description: 'Ver y responder piezas desde el celular', target_name: d.dueno, expires_in: 90, contents: 'write' });
+  $('#guarda-llave').onclick = async () => {
+    const b = $('#guarda-llave'), t = pega.value; b.disabled = true; dice.textContent = 'Probando la llave…';
+    const mal = await puerta.guarda(t); b.disabled = false; dice.textContent = mal || ''; if (mal) return; // se deja escrita para corregirla
+    pega.value = ''; $('#por-vencer').hidden = true; muestra();
+    if (repo && (guardando() || escribiendo())) estado('Tu llave nueva quedó guardada. Lo que escribiste sigue ahí: guárdalo o, si su botón está apagado, toca «Actualizar».'); else entra(puerta); // la entrada toma sola la llave nueva
+  };
+  $('#borra-llave').onclick = () => { if (guardando()) { estado('Espera: estoy guardando tu respuesta.'); return } if (escribiendo() && avisado !== escrito()) { avisado = escrito(); dice.textContent = 'Tienes algo escrito sin guardar. Si tocas «Borrarla» otra vez, se pierde.'; return } dice.textContent = ''; if (puerta.olvida()) { repo = null; muestra() } else estado('No pude borrar la llave. Anúlala en GitHub.') };
+  $('#por-vencer').hidden = !puerta.vieja(); if (puerta.vieja()) caja.open = true;
+  $('#otra-llave').onclick = () => { $('#nueva-llave').hidden = false; pega.focus() };
+  muestra(); if (puerta.llave()) entra(puerta);
+})();
+if (typeof module !== 'undefined') module.exports = { repositorio };
+</script></body></html>
