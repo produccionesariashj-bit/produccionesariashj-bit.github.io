@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qs1rNHwM4yuiDRDP6+7HjkcfheVgro0aGfvHpsmDceY=' 'sha256-wNdfrRKx3melni0GENDJAUBaO90NxkPvGpIVijHAN1A=' 'sha256-YflQNxNv13sgLQMzW/W02AbhiTtZRPpgpgOkZHRigqw=' 'sha256-BDbMiKefOyf8WStCpYu+8XdQ/yVnwgF6W+2maP/QX+M='; style-src 'sha256-XWD9yfvBEbTHlA+NX70VceATtrPDBBoSXEWh7Fbs88w='; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Piezas por aprobar</title>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qs1rNHwM4yuiDRDP6+7HjkcfheVgro0aGfvHpsmDceY=' 'sha256-wNdfrRKx3melni0GENDJAUBaO90NxkPvGpIVijHAN1A=' 'sha256-YflQNxNv13sgLQMzW/W02AbhiTtZRPpgpgOkZHRigqw=' 'sha256-Wh4kltjhqeE7qqO6TqDORZ/A7RNjVxqBfA489eMkb0E='; style-src 'sha256-XWD9yfvBEbTHlA+NX70VceATtrPDBBoSXEWh7Fbs88w='; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Piezas por aprobar</title>
 
 <style>
 :root{--fondo:#f4ece0;--tinta:#2b1705;--cafe:#3b1c02;--crema:#fff6e6;--miel:#f5b45c;--suave:#75604a;--naranja:#9a4b00;--verde:#1f6b45;color-scheme:light}
@@ -305,7 +305,7 @@ if (typeof document !== 'undefined') (async () => {
       }
       x.append(datos); if (!v.final && !v.estado) x.append(crea('p', 'costo', 'Costo máximo: ' + t.centavos + ' centavos'));
       if (v.final) x.append(plegado('Ver el dibujo', y => y.append(foto(v, 'boceto.svg', t.descripcion_dibujo))));
-      if (v.estado && v.hay[v.estado.imagen] && !v.final) x.append(plegado('Ver la imagen sin texto', y => y.append(foto(v, v.estado.imagen, 'La imagen que salió'))));
+      if (v.estado && v.hay[v.estado.imagen] && !v.final) x.append(imagenSinTextoAbierta(v) ? foto(v, v.estado.imagen, 'La imagen que salió') : plegado('Ver la imagen sin texto', y => y.append(foto(v, v.estado.imagen, 'La imagen que salió'))));
       if (v.hay['pedido.json'] && !v.final && !v.estado) x.append(plegado('Ver el pedido y las fotos', async y => {
         try { const [p, f] = await Promise.all([repo.pedido(v), repo.fotos(v)]); y.append(crea('p', 'pedido', p)); f.forEach(z => y.append(foto(v, 'referencias/' + z.name, 'Foto del producto', z.sha))) } catch (e) { y.append(crea('p', 'mal', 'No pude leer el pedido. ' + porque(e))) }
       }));
@@ -388,5 +388,6 @@ if (typeof document !== 'undefined') (async () => {
   $('#otra-llave').onclick = () => { $('#nueva-llave').hidden = false; pega.focus() };
   muestra(); if (puerta.llave()) entra(puerta);
 })();
-if (typeof module !== 'undefined') module.exports = { repositorio };
+function imagenSinTextoAbierta(v) { return v.situacion === 'sin_texto' } // la imagen que salió se ve sin abrir nada mientras falta su texto
+if (typeof module !== 'undefined') module.exports = { repositorio, imagenSinTextoAbierta };
 </script></body></html>
