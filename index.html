@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qs1rNHwM4yuiDRDP6+7HjkcfheVgro0aGfvHpsmDceY=' 'sha256-wNdfrRKx3melni0GENDJAUBaO90NxkPvGpIVijHAN1A=' 'sha256-YflQNxNv13sgLQMzW/W02AbhiTtZRPpgpgOkZHRigqw=' 'sha256-Wh4kltjhqeE7qqO6TqDORZ/A7RNjVxqBfA489eMkb0E='; style-src 'sha256-XWD9yfvBEbTHlA+NX70VceATtrPDBBoSXEWh7Fbs88w='; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Piezas por aprobar</title>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qs1rNHwM4yuiDRDP6+7HjkcfheVgro0aGfvHpsmDceY=' 'sha256-wNdfrRKx3melni0GENDJAUBaO90NxkPvGpIVijHAN1A=' 'sha256-YflQNxNv13sgLQMzW/W02AbhiTtZRPpgpgOkZHRigqw=' 'sha256-hoxCs+mNc99tkIsFy9l35Q8NUcG3mUjek3n7aEiuEGc='; style-src 'sha256-WCds8wXgqTBCbCukYc2wjDrcdI4aP10na33dZWjtvTQ='; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Piezas por aprobar</title>
 
 <style>
 :root{--fondo:#f4ece0;--tinta:#2b1705;--cafe:#3b1c02;--crema:#fff6e6;--miel:#f5b45c;--suave:#75604a;--naranja:#9a4b00;--verde:#1f6b45;color-scheme:light}
@@ -9,7 +9,7 @@ article{background:#fff;border-radius:20px;padding:16px;margin-bottom:20px}.clie
 .pieza{border-radius:16px;overflow:hidden;background:var(--cafe);color:var(--crema)}.pieza .foto{border-radius:0}.foto{border-radius:14px;overflow:hidden;background:#eadfcd}.foto.cargando{min-height:200px}.foto img{display:block;width:100%;height:auto}.foto .mal,.foto button{margin:12px;width:calc(100% - 24px);color:var(--tinta)}
 .textos{padding:18px}.titulo{font-size:26px}.subtitulo{color:var(--miel);font-size:18px;margin-top:8px}.llamado{font-weight:700;margin-top:12px}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}dl div{background:var(--fondo);border-radius:12px;padding:12px}dt{font-size:14px;font-weight:700;color:var(--naranja)}dd{font-size:16px;line-height:1.35}
-.costo{font-weight:700;margin-top:12px}.cambios{background:#fdebcf;border-radius:12px;padding:12px;margin-bottom:12px}.como-va,.dicho{font-weight:700;margin-top:12px}.dicho{color:var(--verde)}.mal{color:#8c1d18;font-weight:700}.pedido,.publicar{white-space:pre-line;font-size:16px;margin-bottom:12px}
+.costo{font-weight:700;margin-top:12px}.avisos{background:#fff3c4;border:2px solid #e0a800;border-radius:12px;padding:12px;margin-top:12px}.avisos p{font-weight:700;margin:0 0 6px}.avisos ul{margin:0;padding-left:20px}.cambios{background:#fdebcf;border-radius:12px;padding:12px;margin-bottom:12px}.como-va,.dicho{font-weight:700;margin-top:12px}.dicho{color:var(--verde)}.mal{color:#8c1d18;font-weight:700}.pedido,.publicar{white-space:pre-line;font-size:16px;margin-bottom:12px}
 summary{padding:14px 0;color:var(--naranja);font-weight:700;cursor:pointer}details .foto{margin-bottom:12px}
 .acciones,.paso{display:grid;gap:10px;margin-top:14px}.paso{margin:0}label{font-weight:700}
 button,.enlace{font:700 17px/1.2 Inter,system-ui,sans-serif;min-height:52px;width:100%;border-radius:12px;border:2px solid var(--cafe);padding:12px 16px;cursor:pointer;background:#fff;color:var(--cafe);display:block;text-align:center;text-decoration:none}.si{background:var(--verde);border-color:var(--verde);color:#fff}.oscuro{background:var(--cafe);color:var(--crema)}button:disabled{opacity:.5;cursor:default}
@@ -304,6 +304,7 @@ if (typeof document !== 'undefined') (async () => {
         pieza.append(foto(v, 'boceto.svg', t.descripcion_dibujo, null, true), textos); x.append(pieza);
       }
       x.append(datos); if (!v.final && !v.estado) x.append(crea('p', 'costo', 'Costo máximo: ' + t.centavos + ' centavos'));
+      if (!v.final && avisosDe(t).length) { const av = crea('div', 'avisos'); av.append(crea('p', '', 'Mira esto antes de aprobar: la ficha del cliente no lo dice o el programa no pudo comprobarlo.')); const ul = crea('ul'); avisosDe(t).forEach(z => ul.append(crea('li', '', z))); av.append(ul); x.append(av) }
       if (v.final) x.append(plegado('Ver el dibujo', y => y.append(foto(v, 'boceto.svg', t.descripcion_dibujo))));
       if (v.estado && v.hay[v.estado.imagen] && !v.final) x.append(imagenSinTextoAbierta(v) ? foto(v, v.estado.imagen, 'La imagen que salió') : plegado('Ver la imagen sin texto', y => y.append(foto(v, v.estado.imagen, 'La imagen que salió'))));
       if (v.hay['pedido.json'] && !v.final && !v.estado) x.append(plegado('Ver el pedido y las fotos', async y => {
@@ -389,5 +390,6 @@ if (typeof document !== 'undefined') (async () => {
   muestra(); if (puerta.llave()) entra(puerta);
 })();
 function imagenSinTextoAbierta(v) { return v.situacion === 'sin_texto' } // la imagen que salió se ve sin abrir nada mientras falta su texto
-if (typeof module !== 'undefined') module.exports = { repositorio, imagenSinTextoAbierta };
+function avisosDe(t) { return Array.isArray(t && t.avisos) ? t.avisos.slice(0, 20).map(String) : [] } // lo que el programa no pudo comprobar de los textos, para verlo antes de aprobar
+if (typeof module !== 'undefined') module.exports = { repositorio, imagenSinTextoAbierta, avisosDe };
 </script></body></html>
